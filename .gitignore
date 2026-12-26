@@ -1,0 +1,33 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+secrets/
+credentials/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Backups and temporary files
+*.backup
+*.bak
+*.swp
+*.tmp
+*-before-*
+server-before-*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime data
+coverage/

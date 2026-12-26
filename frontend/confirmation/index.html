@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f6fc">
+    <title>Order Confirmation | CloudCart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --plum: #574575;
+            --purple: #8065ad;
+            --purple-light: #eee8ff;
+            --coral: #e98c80;
+            --ink: #393449;
+            --muted: #81798d;
+            --line: #eeeaf3;
+            --background: #f8f6fc;
+            --shadow: 0 8px 35px rgba(80, 60, 100, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(255,255,255,0.96);
+            padding: 18px 7%;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--plum);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--coral);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 720px;
+            margin: 55px auto 65px;
+        }
+
+        .panel {
+            background: white;
+            padding: 42px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(238,234,243,0.8);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #e6f6e9;
+            color: #36834a;
+            font-size: 43px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 9px #f1faf2;
+        }
+
+        .eyebrow {
+            color: var(--coral);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--plum);
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 27px;
+            font-size: 14px;
+        }
+
+        .order-number {
+            background: #f7f3ff;
+            border: 1px solid #ebe2fa;
+            padding: 19px;
+            border-radius: 13px;
+            margin: 22px 0;
+        }
+
+        .order-number small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .order-number strong {
+            font-size: 26px;
+            color: var(--purple);
+            letter-spacing: 0.5px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff2d9;
+            color: #94651e;
+            padding: 7px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .details {
+            text-align: left;
+            margin-top: 32px;
+        }
+
+        .details h2 {
+            color: var(--plum);
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .item strong {
+            color: var(--ink);
+        }
+
+        .item small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .item-price {
+            white-space: nowrap;
+            font-weight: 800;
+            color: var(--plum);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            font-size: 13px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .info-row span:first-child {
+            color: var(--muted);
+        }
+
+        .info-row strong {
+            text-align: right;
+            color: var(--ink);
+        }
+
+        .total {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--plum);
+            padding: 19px 0;
+            border-bottom: none;
+        }
+
+        .total strong {
+            color: var(--plum);
+        }
+
+        .notice {
+            background: #fff6f2;
+            border: 1px solid #f8e5df;
+            padding: 17px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #785b52;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .notice strong {
+            display: block;
+            color: #a45e50;
+            margin-bottom: 4px;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 27px;
+            padding: 14px 27px;
+            background: var(--purple);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .home-button:hover {
+            background: var(--plum);
+            transform: translateY(-2px);
+        }
+
+        .message {
+            color: #bd4141;
+            padding: 22px 0;
+            font-size: 14px;
+        }
+
+        .loading {
+            color: var(--muted);
+            padding: 35px 0;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 12px;
+            background: white;
+            border-top: 1px solid var(--line);
+        }
+
+        @media(max-width: 550px) {
+            header {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 32px auto 45px;
+            }
+
+            .panel {
+                padding: 27px 19px;
+                border-radius: 15px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .success-icon {
+                width: 72px;
+                height: 72px;
+                font-size: 37px;
+            }
+
+            .info-row {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">Cloud<span>Cart.</span></a>
+</header>
+
+<main class="container">
+
+    <section class="panel" id="confirmationPanel">
+
+        <p class="loading" id="loadingMessage">
+            Retrieving your order details...
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CloudCart. Thank you for shopping with us.
+</footer>
+
+<script>
+    const panel = document.getElementById("confirmationPanel");
+
+    function formatPrice(value) {
+        return "₹" + Number(value).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function showError(message) {
+        panel.innerHTML = `
+            <div class="eyebrow">CloudCart</div>
+            <h1>Unable to load order</h1>
+            <p class="message">${escapeHTML(message)}</p>
+            <a class="home-button" href="/">Return to Home →</a>
+        `;
+    }
+
+    async function loadOrder() {
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get("id");
+
+        if (!orderId || !/^[1-9]\d*$/.test(orderId)) {
+            showError("A valid order number was not provided.");
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "/api/orders/" + encodeURIComponent(orderId)
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || data.status !== "Success") {
+                throw new Error(data.message || "Order not found.");
+            }
+
+            const order = data.order;
+            const items = data.items || [];
+
+            const itemHTML = items.map(item => `
+                <div class="item">
+                    <div>
+                        <strong>${escapeHTML(item.product_name)}</strong>
+                        <small>
+                            Quantity: ${Number(item.quantity)} ×
+                            ${formatPrice(item.unit_price)}
+                        </small>
+                    </div>
+                    <span class="item-price">
+                        ${formatPrice(item.line_total)}
+                    </span>
+                </div>
+            `).join("");
+
+            const date = new Date(order.created_at);
+
+            panel.innerHTML = `
+                <div class="success-icon">✓</div>
+
+                <div class="eyebrow">Order successfully placed</div>
+
+                <h1>Thank You!</h1>
+
+                <p class="subtitle">
+                    Your order has been placed successfully.
+                    We appreciate you shopping with CloudCart.
+                </p>
+
+                <div class="order-number">
+                    <small>Your Order Number</small>
+                    <strong>#${escapeHTML(order.id)}</strong>
+                </div>
+
+                <div>
+                    <span class="status">
+                        ${escapeHTML(order.status)}
+                    </span>
+                </div>
+
+                <div class="details">
+
+                    <h2>Order Details</h2>
+
+                    ${itemHTML}
+
+                    <div class="info-row">
+                        <span>Payment Method</span>
+                        <strong>${escapeHTML(order.payment_method)}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Order Date</span>
+                        <strong>${escapeHTML(date.toLocaleString("en-IN"))}</strong>
+                    </div>
+
+                    <div class="info-row total">
+                        <span>Total Amount</span>
+                        <strong>${formatPrice(order.total)}</strong>
+                    </div>
+
+                </div>
+
+                <div class="notice">
+                    <strong>Cash on Delivery</strong>
+                    Please pay the displayed order total when your products
+                    are delivered. Your order is currently pending.
+                </div>
+
+                <a href="/" class="home-button">
+                    Continue Shopping →
+                </a>
+            `;
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    loadOrder();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf8ff">
+<title>Product Details | CloudCart</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --lavender: #eee8ff;
+    --lavender-dark: #dcd0ff;
+    --coral: #ff8f87;
+    --coral-dark: #ed716c;
+    --plum: #49365f;
+    --text: #51475d;
+    --muted: #81778d;
+    --white: #ffffff;
+    --background: #faf8ff;
+    --green: #27845d;
+    --border: #eee8f3;
+    --shadow: 0 15px 45px rgba(73, 54, 95, 0.08);
+    --shadow-hover: 0 20px 55px rgba(73, 54, 95, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 8% 15%, rgba(238,232,255,0.65), transparent 28%),
+        var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+header {
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--plum);
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1.4px;
+}
+
+.logo span {
+    color: var(--coral-dark);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--plum);
+    font-size: 14px;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--coral-dark);
+}
+
+.nav-links .cart-link {
+    background: var(--lavender);
+    padding: 11px 19px;
+    border-radius: 30px;
+    transition: 0.2s;
+}
+
+.nav-links .cart-link:hover {
+    background: var(--lavender-dark);
+    color: var(--plum);
+}
+
+main {
+    max-width: 1160px;
+    margin: 42px auto 55px;
+    padding: 0 25px;
+}
+
+.breadcrumb {
+    margin-bottom: 27px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.breadcrumb a {
+    color: var(--plum);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.breadcrumb a:hover {
+    color: var(--coral-dark);
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 55px;
+    background: var(--white);
+    border: 1px solid rgba(238,232,243,0.9);
+    border-radius: 28px;
+    padding: 38px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.25s;
+}
+
+.product-layout:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.image-panel {
+    background: linear-gradient(145deg, #eee8ff 0%, #f8f2ff 48%, #fff0ed 100%);
+    border: 1px solid rgba(220,208,255,0.5);
+    border-radius: 23px;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 390px;
+    object-fit: contain;
+    border-radius: 15px;
+    transition: transform 0.35s ease;
+}
+
+.image-panel:hover .product-image {
+    transform: scale(1.035);
+}
+
+.details {
+    padding: 12px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.category {
+    display: inline-flex;
+    align-items: center;
+    background: #f1ecff;
+    color: var(--plum);
+    padding: 8px 16px;
+    border: 1px solid #e5dcff;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    color: var(--plum);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.2vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+    margin: 23px 0 13px;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 15px;
+    margin: 0;
+}
+
+.price {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--plum);
+    letter-spacing: -1px;
+    margin: 23px 0 14px;
+}
+
+.stock {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    background: #effaf4;
+    padding: 9px 13px;
+    border-radius: 9px;
+}
+
+.stock.out {
+    color: #c64d55;
+    background: #fff0f0;
+}
+
+.quantity-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--plum);
+    margin-bottom: 11px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 23px;
+    background: #fff;
+}
+
+.quantity-control button {
+    width: 45px;
+    height: 44px;
+    border: 0;
+    background: #f2edff;
+    color: var(--plum);
+    font-size: 21px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.quantity-control button:hover:not(:disabled) {
+    background: var(--lavender-dark);
+}
+
+.quantity-control button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.quantity-control input {
+    width: 55px;
+    height: 44px;
+    border: 0;
+    text-align: center;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--plum);
+    outline: none;
+    background: white;
+}
+
+.add-button {
+    background: linear-gradient(110deg, var(--coral), #f47f82);
+    color: white;
+    border: 0;
+    border-radius: 13px;
+    padding: 16px 25px;
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(237,113,108,0.19);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.add-button:hover:not(:disabled) {
+    background: linear-gradient(110deg, #f47f82, var(--coral-dark));
+    transform: translateY(-2px);
+    box-shadow: 0 11px 24px rgba(237,113,108,0.27);
+}
+
+.add-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.add-button:disabled {
+    background: #c9c2ce;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 15px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 22px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--plum);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--coral-dark);
+}
+
+.loading, .error {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 55px 25px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.error {
+    color: #b74750;
+}
+
+.error h2 {
+    color: var(--plum);
+    font-family: 'Playfair Display', serif;
+}
+
+footer {
+    text-align: center;
+    padding: 32px 15px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,0.65);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    .product-layout {
+        gap: 30px;
+        padding: 27px;
+    }
+
+    .image-panel {
+        min-height: 360px;
+    }
+
+    .product-image {
+        height: 320px;
+    }
+
+    h1 {
+        font-size: 31px;
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-links .cart-link {
+        padding: 9px 12px;
+    }
+
+    main {
+        margin: 25px auto 40px;
+        padding: 0 14px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 18px;
+    }
+
+    .product-layout {
+        grid-template-columns: 1fr;
+        gap: 23px;
+        padding: 16px;
+        border-radius: 21px;
+    }
+
+    .image-panel {
+        min-height: 270px;
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .product-image {
+        height: 255px;
+    }
+
+    .details {
+        padding: 8px 5px 12px;
+    }
+
+    h1 {
+        font-size: 29px;
+        margin-top: 18px;
+    }
+
+    .price {
+        font-size: 30px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    footer {
+        padding: 25px 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">Cloud<span>Cart</span></a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#products">Products</a>
+        <a href="/cart/" class="cart-link">
+            Cart (<span id="cart-count">0</span>)
+        </a>
+    </nav>
+</header>
+
+<main>
+    <div class="breadcrumb">
+        <a href="/">Home</a> / Product Details
+    </div>
+
+    <div id="loading" class="loading">
+        Loading product details...
+    </div>
+
+    <div id="error" class="error" hidden>
+        <h2>Product unavailable</h2>
+        <p id="error-message">We couldn't load this product.</p>
+        <a class="back-link" href="/">← Back to shopping</a>
+    </div>
+
+    <section id="product-content" class="product-layout" hidden>
+
+        <div class="image-panel">
+            <img
+                id="product-image"
+                class="product-image"
+                alt="Product image"
+            >
+        </div>
+
+        <div class="details">
+            <span id="product-category" class="category"></span>
+
+            <h1 id="product-name"></h1>
+
+            <p id="product-description" class="description"></p>
+
+            <div id="product-price" class="price"></div>
+
+            <div id="product-stock" class="stock"></div>
+
+            <label class="quantity-label" for="quantity">
+                Select quantity
+            </label>
+
+            <div class="quantity-control">
+                <button type="button" id="decrease">−</button>
+                <input
+                    type="number"
+                    id="quantity"
+                    value="1"
+                    min="1"
+                    max="1"
+                    readonly
+                >
+                <button type="button" id="increase">+</button>
+            </div>
+
+            <button type="button" id="add-button" class="add-button">
+                Add to Cart
+            </button>
+
+            <div id="message" class="message"></div>
+
+            <a href="/" class="back-link">
+                ← Continue shopping
+            </a>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    © 2026 CloudCart. Made with care.
+</footer>
+
+<script>
+const CART_STORAGE_KEY = "cloudcart-cart-v1";
+
+let currentProduct = null;
+let quantity = 1;
+
+const loading = document.getElementById("loading");
+const errorBox = document.getElementById("error");
+const errorMessage = document.getElementById("error-message");
+const productContent = document.getElementById("product-content");
+
+const quantityInput = document.getElementById("quantity");
+const message = document.getElementById("message");
+const addButton = document.getElementById("add-button");
+
+function getCart() {
+    try {
+        const savedCart = JSON.parse(
+            localStorage.getItem(CART_STORAGE_KEY) || "[]"
+        );
+
+        return Array.isArray(savedCart) ? savedCart : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart(cart) {
+    localStorage.setItem(
+        CART_STORAGE_KEY,
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+}
+
+function updateCartCount() {
+    const cart = getCart();
+
+    const count = cart.reduce(
+        (total, item) => total + Number(item.quantity || 0),
+        0
+    );
+
+    document.getElementById("cart-count").textContent = count;
+}
+
+function showError(text) {
+    loading.hidden = true;
+    productContent.hidden = true;
+    errorMessage.textContent = text;
+    errorBox.hidden = false;
+}
+
+function updateQuantity() {
+    quantityInput.value = quantity;
+
+    document.getElementById("decrease").disabled = quantity <= 1;
+
+    document.getElementById("increase").disabled =
+        !currentProduct || quantity >= Number(currentProduct.stock);
+}
+
+function displayProduct(product) {
+    currentProduct = product;
+
+    document.getElementById("product-name").textContent = product.name;
+    document.getElementById("product-category").textContent =
+        product.category || "General";
+
+    document.getElementById("product-description").textContent =
+        product.description || "No description available.";
+
+    document.getElementById("product-price").textContent =
+        "₹" + Number(product.price).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    const image = document.getElementById("product-image");
+
+    if (product.image_url) {
+        image.src = product.image_url;
+        image.alt = product.name;
+        image.hidden = false;
+    } else {
+        image.hidden = true;
+    }
+
+    const stock = Number(product.stock);
+
+    const stockElement = document.getElementById("product-stock");
+
+    if (stock > 0) {
+        stockElement.textContent = "✓ In Stock (" + stock + " available)";
+        stockElement.classList.remove("out");
+        addButton.disabled = false;
+    } else {
+        stockElement.textContent = "Currently out of stock";
+        stockElement.classList.add("out");
+        addButton.disabled = true;
+    }
+
+    quantity = 1;
+    quantityInput.max = Math.max(stock, 1);
+
+    updateQuantity();
+
+    loading.hidden = true;
+    errorBox.hidden = true;
+    productContent.hidden = false;
+}
+
+async function loadProduct() {
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id");
+
+    if (!productId || !/^\d+$/.test(productId) || Number(productId) < 1) {
+        showError("A valid product ID was not provided.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/api/products/" + encodeURIComponent(productId)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "Success" || !data.product) {
+            throw new Error(data.message || "Product could not be found.");
+        }
+
+        displayProduct(data.product);
+
+    } catch (error) {
+        console.error("Product loading failed:", error);
+        showError(error.message || "Unable to load product. Please try again.");
+    }
+}
+
+document.getElementById("decrease").addEventListener("click", () => {
+    if (quantity > 1) {
+        quantity--;
+        updateQuantity();
+    }
+});
+
+document.getElementById("increase").addEventListener("click", () => {
+    if (currentProduct && quantity < Number(currentProduct.stock)) {
+        quantity++;
+        updateQuantity();
+    }
+});
+
+addButton.addEventListener("click", () => {
+    if (!currentProduct || Number(currentProduct.stock) <= 0) {
+        return;
+    }
+
+    const cart = getCart();
+
+    const existingItem = cart.find(
+        item => Number(item.id) === Number(currentProduct.id)
+    );
+
+    const existingQuantity = existingItem
+        ? Number(existingItem.quantity)
+        : 0;
+
+    if (existingQuantity + quantity > Number(currentProduct.stock)) {
+        message.textContent =
+            "Only " + currentProduct.stock + " units are available.";
+        return;
+    }
+
+    if (existingItem) {
+        existingItem.quantity = existingQuantity + quantity;
+    } else {
+        cart.push({
+            id: currentProduct.id,
+            quantity: quantity
+        });
+    }
+
+    saveCart(cart);
+
+    message.textContent = "✓ Added to your cart successfully!";
+
+    addButton.textContent = "Added to Cart";
+
+    setTimeout(() => {
+        addButton.textContent = "Add to Cart";
+    }, 1500);
+});
+
+updateCartCount();
+loadProduct();
+</script>
+
+</body>
+</html>
+

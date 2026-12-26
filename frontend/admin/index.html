@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | CloudCart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">Cloud<span>Cart.</span></div>
+
+            <div class="sidebar-label">MANAGEMENT</div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active" data-section="overview">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#orders" class="nav-link" data-section="orders">
+                    <span>▤</span> Orders
+                </a>
+
+                <a href="/" class="nav-link">
+                    <span>⌂</span> View Store
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+                    <div>
+                        <strong id="adminUsername">Administrator</strong>
+                        <small>Store Admin</small>
+                    </div>
+                </div>
+
+                <button type="button" class="logout-btn" id="logoutButton">
+                    ↪ Sign Out
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- TOP BAR -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" type="button">
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="topbar-eyebrow">CLOUDCART ADMINISTRATION</p>
+                        <h1 id="pageTitle">Dashboard Overview</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        Admin Access
+                    </span>
+                </div>
+            </header>
+
+
+            <!-- OVERVIEW SECTION -->
+            <section class="admin-section" id="overviewSection">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Welcome back!</h2>
+                        <p>Here's what's happening with your store today.</p>
+                    </div>
+
+                    <button type="button" class="secondary-btn" id="refreshButton">
+                        ↻ Refresh Data
+                    </button>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Orders</span>
+                            <span class="stat-icon purple">▤</span>
+                        </div>
+                        <h2 id="totalOrders">--</h2>
+                        <p>All customer orders</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <span>Pending Orders</span>
+                            <span class="stat-icon orange">◷</span>
+                        </div>
+                        <h2 id="pendingOrders">--</h2>
+                        <p>Awaiting processing</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Revenue</span>
+                            <span class="stat-icon green">₹</span>
+                        </div>
+                        <h2 id="totalRevenue">--</h2>
+                        <p>Order revenue recorded</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-top">
+                            <span>Total Products</span>
+                            <span class="stat-icon pink">◇</span>
+                        </div>
+                        <h2 id="totalProducts">--</h2>
+                        <p>Products in your store</p>
+                    </article>
+
+                </div>
+
+
+                <!-- ORDER STATUS SUMMARY -->
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Order Status Summary</h3>
+                            <p>Track the progress of customer orders.</p>
+                        </div>
+                    </div>
+
+                    <div class="status-summary-grid">
+
+                        <div class="status-summary-item">
+                            <span class="status-indicator pending"></span>
+                            <div>
+                                <strong id="summaryPending">--</strong>
+                                <small>Pending</small>
+                            </div>
+                        </div>
+
+                        <div class="status-summary-item">
+                            <span class="status-indicator processing"></span>
+                            <div>
+                                <strong id="summaryProcessing">--</strong>
+                                <small>Processing</small>
+                            </div>
+                        </div>
+
+                        <div class="status-summary-item">
+                            <span class="status-indicator shipped"></span>
+                            <div>
+                                <strong id="summaryShipped">--</strong>
+                                <small>Shipped</small>
+                            </div>
+                        </div>
+
+                        <div class="status-summary-item">
+                            <span class="status-indicator delivered"></span>
+                            <div>
+                                <strong id="summaryDelivered">--</strong>
+                                <small>Delivered</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- RECENT ORDERS -->
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent Orders</h3>
+                            <p>Latest orders placed by customers.</p>
+                        </div>
+
+                        <button type="button" class="text-btn" id="viewAllOrders">
+                            View All →
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Payment</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentOrdersBody">
+                                <tr>
+                                    <td colspan="6" class="table-message">
+                                        Loading recent orders...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ALL ORDERS SECTION -->
+            <section class="admin-section hidden" id="ordersSection">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Order Management</h2>
+                        <p>View and manage customer orders.</p>
+                    </div>
+
+                    <button type="button" class="secondary-btn" id="ordersRefreshButton">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="content-card">
+
+                    <div class="orders-toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input
+                                type="search"
+                                id="orderSearch"
+                                placeholder="Search by order ID..."
+                            >
+                        </div>
+
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- ORDERS TABLE -->
+                    <div class="table-responsive">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Payment</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="6" class="table-message">
+                                        Loading orders...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                    <!-- PAGINATION -->
+                    <div class="pagination" id="pagination">
+                        <button type="button" id="previousPage" disabled>
+                            ← Previous
+                        </button>
+
+                        <span id="pageInfo">Page 1</span>
+
+                        <button type="button" id="nextPage" disabled>
+                            Next →
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDER DETAILS MODAL -->
+            <div class="modal-overlay hidden" id="orderModal">
+
+                <div class="order-modal">
+
+                    <div class="modal-header">
+                        <div>
+                            <p class="modal-eyebrow">ORDER INFORMATION</p>
+                            <h2 id="modalOrderTitle">Order Details</h2>
+                        </div>
+
+                        <button type="button" class="modal-close" id="closeModal">
+                            ×
+                        </button>
+                    </div>
+
+                    <div id="orderDetailsContent">
+                        <p class="table-message">Loading order details...</p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="secondary-btn" id="closeModalFooter">
+                            Close
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GLOBAL MESSAGE -->
+            <div class="toast-message hidden" id="toastMessage" role="status"></div>
+
+            <footer class="admin-footer">
+                CloudCart Admin Panel · Secure Store Management
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="admin.js" defer></script>
+
+</body>
+</html>
+
