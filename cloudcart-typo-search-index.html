@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3eafa">
+<title>CloudCart | Little Finds, Lovely Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lavender:#e9ddf5;
+  --lavender-deep:#b99bd5;
+  --peach:#ffe3d5;
+  --coral:#e98278;
+  --coral-dark:#c85f61;
+  --plum:#382842;
+  --ink:#382f40;
+  --muted:#827889;
+  --paper:#fffdfd;
+  --line:#eee5f0;
+  --shadow:0 18px 45px rgba(74,49,83,.10);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:"DM Sans",sans-serif;color:var(--ink);background:#fffafd;line-height:1.5}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.announcement{padding:10px 16px;text-align:center;background:var(--plum);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.6px}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,253,253,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1240px;min-height:76px;margin:auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{text-decoration:none;font-size:28px;font-weight:800;letter-spacing:-1.7px;color:var(--plum);white-space:nowrap}
+.logo span{color:var(--coral)}
+nav{display:flex;align-items:center;gap:32px}
+nav a{text-decoration:none;font-size:13px;font-weight:700;color:#62566b;transition:color .2s}
+nav a:hover{color:var(--coral-dark)}
+.cart-trigger{border:0;border-radius:999px;padding:12px 20px;background:var(--plum);color:white;font-size:13px;font-weight:700;box-shadow:0 7px 18px #38284220}
+.cart-trigger:hover{background:var(--coral-dark)}
+.hero-wrap{padding:42px 24px 28px;background:linear-gradient(115deg,#eee4f8 0%,#f9e8e7 52%,#ffe6d8 100%)}
+.hero{max-width:1184px;min-height:430px;margin:auto;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:44px}
+.hero-copy{padding:38px 0 38px 26px}
+.hero-tag,.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--coral-dark)}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #ffffffb5;border-radius:999px;background:#ffffff75;margin-bottom:22px}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(43px,5.4vw,69px);line-height:1.08;letter-spacing:-1.5px;color:var(--plum);max-width:600px;margin-bottom:20px}
+.hero h1 span{color:var(--coral-dark);font-style:italic}
+.hero-copy>p{max-width:480px;color:#716579;font-size:15px;line-height:1.85;margin-bottom:28px}
+.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:0;border-radius:999px;padding:15px 24px;background:var(--coral);color:white;font-size:13px;font-weight:800;box-shadow:0 10px 22px #c85f6130;transition:transform .2s,background .2s}
+.primary-btn:hover{transform:translateY(-2px);background:var(--coral-dark)}
+.hero-note{display:block;margin-top:18px;color:#897b8e;font-size:11px}
+.hero-visual{position:relative;min-height:350px;border:9px solid #ffffff9c;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#d9c5e9,#f7cfc4);box-shadow:var(--shadow)}
+.hero-visual img{display:block;width:100%;height:350px;object-fit:cover}
+.hero-visual:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#38284224);pointer-events:none}
+.hero-sticker{position:absolute;z-index:1;right:22px;bottom:22px;padding:13px 17px;border-radius:16px;background:#fffdf2eF;color:var(--plum);font-size:12px;font-weight:800;box-shadow:0 8px 25px #38284218}
+.benefits-wrap{padding:0 24px}
+.benefits{max-width:1120px;margin:0 auto;transform:translateY(0);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.benefit{display:flex;align-items:center;gap:14px;padding:20px 22px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #38284208}
+.benefit-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--lavender),var(--peach));font-size:19px}
+.benefit strong{display:block;color:var(--plum);font-size:13px}
+.benefit p{margin-top:3px;color:var(--muted);font-size:11px}
+.shop{max-width:1240px;margin:auto;padding:82px 28px 76px}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.section-top h2,.cart-heading{font-family:"Playfair Display",serif;font-size:clamp(30px,4vw,42px);line-height:1.15;color:var(--plum);margin-top:8px}
+.section-top p{font-size:13px;color:var(--muted);margin-top:9px}
+.search-wrap{width:min(320px,100%);position:relative}
+.search-box{width:100%;padding:14px 18px 14px 43px;border:1px solid #e8dce9;border-radius:999px;background:white;color:var(--ink);outline:none;font-size:13px;box-shadow:0 5px 18px #38284208}
+.search-box:focus{border-color:var(--lavender-deep);box-shadow:0 0 0 4px #e9ddf566}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#9a8ba0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:27px}
+.filter-btn{border:1px solid #e9dfeb;border-radius:999px;background:white;color:#6c6072;padding:10px 18px;font-size:12px;font-weight:700;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{background:var(--plum);border-color:var(--plum);color:white}
+#message{min-height:22px;margin:8px 0 18px;color:var(--muted);font-size:13px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch}
+.product-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 24px #38284208;transition:transform .22s,box-shadow .22s}
+.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.product-image{height:220px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f0e7f7,#ffede5)}
+.product-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}
+.product-card:hover .product-image img{transform:scale(1.055)}
+.product-info{display:flex;flex:1;flex-direction:column;padding:18px}
+.product-category{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;font-weight:800;color:var(--coral-dark)}
+.product-info h3{font-size:15px;line-height:1.35;color:var(--plum);margin:8px 0}
+.product-info p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}
+.product-bottom{margin-top:auto}
+.product-price{font-size:20px;font-weight:800;color:var(--plum);margin:15px 0 5px}
+.stock{font-size:11px;color:#8b7f90;margin-bottom:13px}
+.add-btn{width:100%;padding:12px;border:0;border-radius:11px;background:#f1e8f6;color:var(--plum);font-size:12px;font-weight:800;transition:background .2s,color .2s}
+.add-btn:hover{background:var(--coral);color:white}
+.add-btn:disabled{background:#eee;color:#999;cursor:not-allowed}
+.empty-state{grid-column:1/-1;padding:42px 20px;text-align:center;border:1px dashed #ddcfe2;border-radius:18px;color:var(--muted);background:#fff}
+.cart-section{background:linear-gradient(120deg,#f2eafa,#fff0e9);padding:70px 24px}
+.cart-inner{max-width:1120px;margin:auto}
+.cart-heading{margin:8px 0 24px}
+.cart-panel{background:white;border:1px solid #eee3ef;border-radius:22px;padding:24px;box-shadow:0 12px 34px #3828420c}
+.cart-empty{padding:22px 4px;color:var(--muted);font-size:13px}
+.cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:22px;padding:17px 0;border-bottom:1px solid var(--line)}
+.cart-item:last-child{border-bottom:0}
+.cart-item strong{font-size:13px;color:var(--plum)}
+.cart-item-price{font-size:13px;font-weight:800;white-space:nowrap}
+.cart-controls{display:flex;align-items:center;gap:9px}
+.cart-controls button{min-width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#faf6fc;color:var(--plum);font-weight:800}
+.cart-controls .remove-btn{width:auto;padding:0 10px;color:var(--coral-dark);font-size:11px;background:white}
+.cart-summary{display:flex;justify-content:flex-end;align-items:center;gap:18px;padding-top:22px;margin-top:12px;border-top:1px solid var(--line)}
+.cart-total{font-size:21px;font-weight:800;color:var(--plum)}
+.cart-hint{font-size:11px;color:var(--muted);margin-top:10px;text-align:right}
+footer{padding:35px 28px;background:var(--plum);color:white}
+.footer-inner{max-width:1184px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+footer .logo{color:white}
+footer .logo span{color:#ffaaa0}
+footer p{color:#d5cbd9;font-size:11px}
+.toast{position:fixed;right:24px;bottom:24px;z-index:40;padding:14px 20px;border-radius:13px;background:var(--plum);color:white;font-size:12px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:all .25s}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:980px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{gap:25px}.hero-copy{padding-left:5px}}
+@media(max-width:720px){.header-inner{padding:13px 18px;flex-wrap:wrap;gap:13px}.logo{font-size:25px}nav{order:3;width:100%;justify-content:center;gap:26px;padding:7px 0 2px}.cart-trigger{padding:10px 15px}.hero-wrap{padding:24px 16px}.hero{grid-template-columns:1fr;gap:22px}.hero-copy{padding:24px 5px 0}.hero h1{font-size:clamp(42px,11vw,58px)}.hero-visual,.hero-visual img{min-height:230px;height:260px}.benefits-wrap{padding:0 16px}.benefits{grid-template-columns:1fr;gap:10px}.benefit{padding:15px 17px}.shop{padding:60px 17px}.section-top{align-items:stretch;flex-direction:column}.search-wrap{width:100%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product-image{height:165px}.product-info{padding:13px}.product-info h3{font-size:13px}.product-info p{font-size:11px;min-height:50px}.product-price{font-size:17px}.cart-section{padding:55px 16px}.cart-panel{padding:17px}.cart-item{grid-template-columns:1fr auto;gap:10px}.cart-item-price{grid-column:1}.cart-controls{grid-column:2;grid-row:1/3}.cart-summary{flex-direction:column;align-items:flex-end;gap:5px}}
+@media(max-width:380px){.product-grid{grid-template-columns:1fr}.product-image{height:210px}.filters{gap:7px}.filter-btn{padding:9px 13px}}
+</style>
+</head>
+<body>
+<div class="announcement">A LITTLE MORE JOY IN EVERY ORDER · WELCOME TO CLOUDCART</div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#home" aria-label="CloudCart home">cloud<span>cart.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#products">Shop</a><a href="#cart">My Cart</a>
+    </nav>
+    <button class="cart-trigger" type="button" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">♡ Bag (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<main>
+<section class="hero-wrap" id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="hero-tag">✦ Thoughtful finds · Everyday favourites</div>
+      <h1>Find your next <span>favourite</span> thing.</h1>
+      <p>Explore everyday essentials, little upgrades and lovely finds — all in one place. A little something to brighten your day.</p>
+      <a href="#products" class="primary-btn">Explore the collection <span aria-hidden="true">→</span></a>
+      <span class="hero-note">A feel-good shopping corner, made with care.</span>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1100" alt="A bright, modern shopping boutique" onerror="this.style.display='none'">
+      <div class="hero-sticker">Little finds. Lovely days. ♡</div>
+    </div>
+  </div>
+</section>
+
+<div class="benefits-wrap">
+  <section class="benefits" aria-label="Shopping highlights">
+    <div class="benefit"><div class="benefit-icon">✧</div><div><strong>Curated finds</strong><p>Everyday products picked for you</p></div></div>
+    <div class="benefit"><div class="benefit-icon">♡</div><div><strong>Easy shopping</strong><p>A simple, friendly shopping experience</p></div></div>
+    <div class="benefit"><div class="benefit-icon">☁</div><div><strong>Powered by cloud</strong><p>Built with AWS technology</p></div></div>
+  </section>
+</div>
+
+<section class="shop" id="products">
+  <div class="section-top">
+    <div><div class="eyebrow">THE CLOUDCART EDIT</div><h2>Made for your everyday.</h2><p>Find something that feels just right.</p></div>
+    <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search-input" class="search-box" placeholder="Search products..." aria-label="Search products"></label>
+  </div>
+  <div class="filters" aria-label="Filter products">
+    <button class="filter-btn active" type="button" data-category="All">Everything</button>
+    <button class="filter-btn" type="button" data-category="Electronics">Electronics</button>
+    <button class="filter-btn" type="button" data-category="Fashion">Fashion</button>
+    <button class="filter-btn" type="button" data-category="Home">Home</button>
+  </div>
+  <div id="message" role="status" aria-live="polite">Discovering lovely finds...</div>
+  <div class="product-grid" id="product-grid"></div>
+</section>
+
+<section class="cart-section" id="cart">
+  <div class="cart-inner">
+    <div class="eyebrow">YOUR SELECTION</div>
+    <h2 class="cart-heading">Your shopping bag.</h2>
+    <div class="cart-panel">
+      <div id="cart-items" class="cart-empty">Your bag is empty. Find something you love!</div>
+      <div class="cart-summary"><div class="cart-total" id="cart-total">Total: ₹0.00</div></div>
+      <p class="cart-hint">Your bag is saved in this browser while you shop.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="footer-inner"><div><a class="logo" href="#home">cloud<span>cart.</span></a><p style="margin-top:8px">A little something for every day.</p></div><p>© 2026 CloudCart · Built with AWS</p></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const API_URL = "/api/products";
+const CART_STORAGE_KEY = "cloudcart-cart-v1";
+let products = [];
+let cart = [];
+let activeCategory = "All";
+let searchText = "";
+let toastTimer;
+
+const productGrid = document.getElementById("product-grid");
+const message = document.getElementById("message");
+
+function saveCart() {
+  try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart.map(item => ({id:item.id, quantity:item.quantity})))); }
+  catch (error) { console.warn("Cart could not be saved in this browser.", error); }
+}
+
+function restoreCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    if (Array.isArray(saved)) cart = saved.filter(item => Number.isInteger(item.quantity) && item.quantity > 0);
+  } catch (error) {
+    cart = [];
+    console.warn("Saved cart could not be read.", error);
+  }
+}
+
+async function loadProducts() {
+  message.textContent = "Finding your favourites...";
+  try {
+    const response = await fetch(API_URL, {headers: {"Accept":"application/json"}});
+    if (!response.ok) throw new Error("Products API returned HTTP " + response.status);
+    const data = await response.json();
+    if (!data || !Array.isArray(data.products)) throw new Error("Unexpected products response");
+    products = data.products;
+    restoreCart();
+    cart = cart.map(saved => {
+      const product = products.find(item => String(item.id) === String(saved.id));
+      return product ? {...product, quantity:Math.min(saved.quantity, Number(product.stock) || 0)} : null;
+    }).filter(item => item && item.quantity > 0);
+    saveCart();
+    renderProducts();
+    updateCart();
+  } catch (error) {
+    message.textContent = "We couldn't load products just now. Please refresh the page.";
+    console.error("CloudCart product loading error:", error);
+  }
+}
+
+function normalizeSearchText(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function editDistance(a, b) {
+  const previous = Array.from({length: b.length + 1}, (_, index) => index);
+
+  for (let i = 1; i <= a.length; i++) {
+    let diagonal = previous[0];
+    previous[0] = i;
+
+    for (let j = 1; j <= b.length; j++) {
+      const above = previous[j];
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      previous[j] = Math.min(
+        previous[j] + 1,
+        previous[j - 1] + 1,
+        diagonal + cost
+      );
+      diagonal = above;
+    }
+  }
+
+  return previous[b.length];
+}
+
+function searchWordMatches(queryWord, productWords) {
+  if (queryWord.length < 2) return productWords.some(word => word.includes(queryWord));
+
+  return productWords.some(word => {
+    if (word.includes(queryWord) || queryWord.includes(word)) return true;
+
+    const allowedDistance = queryWord.length >= 4 ? 2 : 1;
+    if (Math.abs(word.length - queryWord.length) > allowedDistance) return false;
+
+    return editDistance(queryWord, word) <= allowedDistance;
+  });
+}
+
+function productMatchesSearch(product) {
+  if (!searchText) return true;
+
+  const searchableText = normalizeSearchText([
+    product.name,
+    product.category,
+    product.description
+  ].join(" "));
+
+  const productWords = searchableText.split(/\\s+/).filter(Boolean);
+  const queryWords = normalizeSearchText(searchText).split(/\\s+/).filter(Boolean);
+
+  return queryWords.every(queryWord => searchWordMatches(queryWord, productWords));
+}
+
+function renderProducts() {
+  const filtered = products.filter(product => {
+    const category = String(product.category || "");
+    const categoryMatch = activeCategory === "All" || category === activeCategory;
+    const searchMatch = productMatchesSearch(product);
+    return categoryMatch && searchMatch;
+  });
+
+  productGrid.innerHTML = "";
+  if (!filtered.length) {
+    message.textContent = "";
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "No products found. Try another search or category.";
+    productGrid.appendChild(empty);
+    return;
+  }
+  message.textContent = filtered.length + (filtered.length === 1 ? " lovely find" : " lovely finds");
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "product-image";
+    const image = document.createElement("img");
+    image.src = product.image_url || "https://placehold.co/500x400/f0e7f7/382842?text=CloudCart";
+    image.alt = product.name || "CloudCart product";
+    image.loading = "lazy";
+    image.onerror = () => { image.onerror = null; image.src = "https://placehold.co/500x400/f0e7f7/382842?text=CloudCart"; };
+    imageBox.appendChild(image);
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+    const category = document.createElement("div");
+    category.className = "product-category";
+    category.textContent = product.category || "Everyday";
+    const name = document.createElement("h3");
+    name.textContent = product.name || "CloudCart find";
+    const description = document.createElement("p");
+    description.textContent = product.description || "A lovely everyday find.";
+    const bottom = document.createElement("div");
+    bottom.className = "product-bottom";
+    const price = document.createElement("div");
+    price.className = "product-price";
+    price.textContent = "₹" + Number(product.price || 0).toFixed(2);
+    const stock = document.createElement("div");
+    stock.className = "stock";
+    stock.textContent = Number(product.stock) > 0 ? product.stock + " available" : "Out of stock";
+    const button = document.createElement("button");
+    button.className = "add-btn";
+    button.type = "button";
+    button.textContent = Number(product.stock) > 0 ? "Add to bag  +" : "Out of stock";
+    button.disabled = Number(product.stock) <= 0;
+    button.addEventListener("click", () => addToCart(product.id));
+    bottom.append(price, stock, button);
+    info.append(category, name, description, bottom);
+    card.append(imageBox, info);
+    productGrid.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    renderProducts();
+  });
+});
+
+document.getElementById("search-input").addEventListener("input", event => {
+  searchText = event.target.value.trim().toLowerCase();
+  renderProducts();
+});
+
+function showToast(text) {
+  const toast = document.getElementById("toast");
+  toast.textContent = text;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+}
+
+function addToCart(productId) {
+  const product = products.find(item => String(item.id) === String(productId));
+  if (!product) return;
+  const existing = cart.find(item => String(item.id) === String(productId));
+  const quantity = existing ? existing.quantity : 0;
+  if (quantity >= Number(product.stock)) { showToast("Available stock limit reached."); return; }
+  if (existing) existing.quantity++;
+  else cart.push({...product, quantity:1});
+  saveCart();
+  updateCart();
+  showToast(product.name + " added to your bag!");
+}
+
+function changeQuantity(productId, change) {
+  const item = cart.find(product => String(product.id) === String(productId));
+  const product = products.find(product => String(product.id) === String(productId));
+  if (!item || !product) return;
+  const nextQuantity = item.quantity + change;
+  if (nextQuantity <= 0) { removeFromCart(productId); return; }
+  if (nextQuantity > Number(product.stock)) { showToast("Available stock limit reached."); return; }
+  item.quantity = nextQuantity;
+  saveCart();
+  updateCart();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => String(item.id) !== String(productId));
+  saveCart();
+  updateCart();
+  showToast("Item removed from your bag.");
+}
+
+function updateCart() {
+  const cartItems = document.getElementById("cart-items");
+  const cartCount = document.getElementById("cart-count");
+  const cartTotal = document.getElementById("cart-total");
+  cartItems.innerHTML = "";
+  let total = 0;
+  let count = 0;
+
+  if (cart.length === 0) {
+    cartItems.className = "cart-empty";
+    cartItems.textContent = "Your bag is empty. Find something you love!";
+  } else {
+    cartItems.className = "";
+    cart.forEach(item => {
+      total += Number(item.price) * item.quantity;
+      count += item.quantity;
+      const row = document.createElement("div");
+      row.className = "cart-item";
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      const price = document.createElement("span");
+      price.className = "cart-item-price";
+      price.textContent = "₹" + (Number(item.price) * item.quantity).toFixed(2);
+      const controls = document.createElement("div");
+      controls.className = "cart-controls";
+      const decrease = document.createElement("button");
+      decrease.type = "button"; decrease.textContent = "−"; decrease.setAttribute("aria-label","Decrease quantity");
+      decrease.addEventListener("click", () => changeQuantity(item.id, -1));
+      const quantity = document.createElement("span");
+      quantity.textContent = item.quantity;
+      const increase = document.createElement("button");
+      increase.type = "button"; increase.textContent = "+"; increase.setAttribute("aria-label","Increase quantity");
+      increase.addEventListener("click", () => changeQuantity(item.id, 1));
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.className = "remove-btn"; remove.textContent = "Remove";
+      remove.addEventListener("click", () => removeFromCart(item.id));
+      controls.append(decrease, quantity, increase, remove);
+      row.append(name, price, controls);
+      cartItems.appendChild(row);
+    });
+  }
+  cartCount.textContent = count;
+  cartTotal.textContent = "Total: ₹" + total.toFixed(2);
+}
+
+loadProducts();
+</script>
+</body>
+</html>
